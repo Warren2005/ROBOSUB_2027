@@ -1,0 +1,39 @@
+# ---- Reference document (kept local, per team decision) ----
+REFERENCE.md
+
+# ---- Data (never committed: size, licences, and team policy) ----
+rs25_dataset/
+external_data/*
+!external_data/SOURCES.md
+harness/slalom/data/
+harness/runs/
+harness/slalom/runs/
+# generated image-list files (contain absolute local paths)
+harness/*.txt
+harness/*.yaml
+harness/slalom/*_list.txt
+harness/slalom/slalom_run.yaml
+harness/slalom/slalom.yaml
+# training logs
+harness/slalom/logs_*.txt
+harness/slalom/progress.txt
+
+# ---- Model weights and downloaded third-party files ----
+*.pt
+*.onnx
+*.engine
+RoboSub-*Handbook*.pdf
+readme (1).txt
+
+# ---- Python / OS / editor ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.ipynb_checkpoints/
+*.cache
+
+# ---- Secrets: never commit keys ----
+.env
+*.key

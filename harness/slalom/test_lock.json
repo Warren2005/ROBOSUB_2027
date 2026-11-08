@@ -1,0 +1,18 @@
+{
+ "test": {
+  "n": 14,
+  "sha256": "750388db23daca76"
+ },
+ "test_aug": {
+  "n": 45,
+  "sha256": "72a54b623d4b5e3f"
+ },
+ "ext_woollett": {
+  "n": 17,
+  "sha256": "bb56cf902331a71f"
+ },
+ "ext_airbnb": {
+  "n": 48,
+  "sha256": "08e536ec87a756fc"
+ }
+}
