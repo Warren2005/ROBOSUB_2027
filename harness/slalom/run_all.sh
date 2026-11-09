@@ -1,8 +1,10 @@
 #!/bin/zsh
-cd /Users/wld/Documents/SubBots/harness/slalom
+# Runs the 6 slalom fine-tunes (2 initialisations x 3 seeds), then evaluates each once on all splits.
+# Activate your virtual environment first (e.g. `source .venv/bin/activate`) so `python` has ultralytics installed.
+cd "$(dirname "$0")"
 for seed in 0 1 2; do
   for init in stock rs25; do
-    /private/tmp/claude-501/-Users-wld-Documents-SubBots/c0973c37-b99e-4c67-82f5-c386cece38b2/scratchpad/venv/bin/python train_eval.py $init $seed > logs_${init}_s${seed}.txt 2>&1
+    python train_eval.py $init $seed > logs_${init}_s${seed}.txt 2>&1
     echo "done $init $seed" >> progress.txt
   done
 done

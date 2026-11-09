@@ -13,7 +13,7 @@ The complete build record (every design decision, alternatives weighed, procedur
 | Competition analysis, task priority tiers | Done |
 | Data inventory (2025 data + 15 external datasets) | Done |
 | Leak-free evaluation harness (slalom) | Done, test sets locked |
-| Slalom detector (red + white pipes) | Classical baseline done (fails, ~0.01 mAP50); YOLO fine-tunes: 2 of 6 runs done, test mAP50 about 0.98-0.99 (14-image test, same pool); cross-pool about 0.80 |
+| Slalom detector (red + white pipes) | Done: colour baseline fails (~0.01 mAP50); YOLO11n fine-tune test mAP50 0.96 (stock) / 0.98 (rs25 init) over 3 seeds on a 14-image same-pool test; clean cross-pool red AP50 about 0.78-0.84; operating threshold not yet set |
 | Gate (panel/role icons), torpedoes, bins, octagon | Not started |
 
 ## What CV is for, by task (2026 handbook, points from section 4.2)
@@ -37,6 +37,7 @@ harness/                  first evaluation harness over the 2025 data (manifest,
 harness/download_roboflow.py   downloads public Roboflow datasets (key via ROBOFLOW_API_KEY env var)
 harness/slalom/           slalom experiment: build_split.py, audit.py, evallib.py, classical.py, train_eval.py
 external_data/SOURCES.md  licence/source log of external datasets (data itself is git-ignored)
+models/slalom/            trained slalom checkpoints, 3 seeds each of stock-initialised and rs25-initialised (git-ignored, *.pt)
 ```
 Data (`rs25_dataset/`, `external_data/`, `harness/slalom/data/`) and model weights (`*.pt`) are not in git.
 
