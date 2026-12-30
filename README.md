@@ -13,8 +13,10 @@ The complete build record (every design decision, alternatives weighed, procedur
 | Competition analysis, task priority tiers | Done |
 | Data inventory (2025 data + 15 external datasets) | Done |
 | Leak-free evaluation harness (slalom) | Done, test sets locked |
-| Slalom detector (red + white pipes) | Done: colour baseline fails (~0.01 mAP50); YOLO11n fine-tune test mAP50 0.96 (stock) / 0.98 (rs25 init) over 3 seeds on a 14-image same-pool test; clean cross-pool red AP50 about 0.78-0.84; operating threshold not yet set |
-| Gate (panel/role icons), torpedoes, bins, octagon | Not started |
+| Slalom detector (red + white pipes) | Done: colour baseline fails (~0.01 mAP50); YOLO11n fine-tune test mAP50 0.96 (stock) / 0.98 (rs25 init) over 3 seeds on a 14-image same-pool test; clean cross-pool red AP50 about 0.78-0.84; operating threshold not yet set. Nearest-row change (handbook: rows of white-red-white): all-pole model + rule vs model trained on nearest-row labels, both about 0.84-0.88 row-correct on val (76 imgs), no clear winner; see harness/slalom/eval_pipeline.py |
+| Gate panel / role-icon detector | Done: cross-day test (107 imgs) mAP50 0.954 (stock) / 0.931 (rs25), panels found 96-98%, icon named correctly 99-100%; same pool/camera/panels on all days |
+| Gate frame | Needs manual annotation (required, deferred): SAM 2.1 pseudo-labels were tried and failed a manual check |
+| Torpedoes, bins, octagon | Not started |
 
 ## What CV is for, by task (2026 handbook, points from section 4.2)
 **Tier 1, CV critical:** Gate (role icons), Slalom (~1,800), Bins (~2,600), Torpedoes (~3,800), Octagon (~5,000).
@@ -36,8 +38,11 @@ requirements.txt          pinned versions used for the reported results
 harness/                  first evaluation harness over the 2025 data (manifest, evaluate.py)
 harness/download_roboflow.py   downloads public Roboflow datasets (key via ROBOFLOW_API_KEY env var)
 harness/slalom/           slalom experiment: build_split.py, audit.py, evallib.py, classical.py, train_eval.py
+harness/visualize.py      draws predicted boxes (and ground truth) on images -> outputs/<task>/<model>/<split>/ (git-ignored)
+harness/gate/             gate panel / icon experiment: build_split.py, audit.py, evallib.py, zeroshot_rs25.py, train_eval.py
 external_data/SOURCES.md  licence/source log of external datasets (data itself is git-ignored)
-models/slalom/            trained slalom checkpoints, 3 seeds each of stock-initialised and rs25-initialised (git-ignored, *.pt)
+outputs/<task>/<model>/<split>/   rendered detection images + contact_sheet.jpg (git-ignored)
+models/slalom/, models/gate/   trained checkpoints, 3 seeds each of stock-initialised and rs25-initialised (git-ignored, *.pt)
 ```
 Data (`rs25_dataset/`, `external_data/`, `harness/slalom/data/`) and model weights (`*.pt`) are not in git.
 

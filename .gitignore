@@ -18,6 +18,13 @@ harness/slalom/slalom.yaml
 harness/slalom/logs_*.txt
 harness/slalom/progress.txt
 
+# gate experiment: data, runs, logs, generated config
+harness/gate/data/
+harness/gate/runs/
+harness/gate/logs_*.txt
+harness/gate/progress.txt
+harness/gate/gate.yaml
+
 # ---- Model weights and downloaded third-party files ----
 *.pt
 *.onnx
@@ -37,3 +44,17 @@ venv/
 # ---- Secrets: never commit keys ----
 .env
 *.key
+
+# rendered detections (derived from licensed data)
+outputs/
+harness/slalom/data_nearest/
+harness/slalom/logs_nearest_*.txt
+harness/slalom/progress_nearest.txt
+harness/slalom/n_*_list.txt
+harness/slalom/nearest_run.yaml
+
+# generated manifests list third-party image filenames; regenerate with build_split.py / build_manifest.py
+harness/manifest.csv
+harness/manifest.json
+harness/gate/split_manifest.json
+harness/slalom/split_manifest.json
